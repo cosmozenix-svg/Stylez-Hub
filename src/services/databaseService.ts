@@ -203,7 +203,7 @@ export const databaseService = {
         platform: (item.platform || 'Social').trim().slice(0, 100) || 'Social',
         url: (item.url || 'https://example.com').trim().slice(0, 1000) || 'https://example.com',
         logoUrl: cleanLogo,
-        color: (item.color || '#38bdf8').trim().slice(0, 32) || '#38bdf8',
+        color: (item.color || '#f97316').trim().slice(0, 32) || '#f97316',
       };
       await setDoc(doc(db, 'socials', cleanId), payload, { merge: true });
     } catch (error) {

@@ -52,13 +52,13 @@ const compressImage = (file: File, maxWidth = 960, quality = 0.76): Promise<stri
 };
 
 const PRESET_COLORS = [
-  '#2563eb',
-  '#0284c7',
-  '#1d4ed8',
-  '#0ea5e9',
-  '#0d9488',
-  '#16a34a',
-  '#d97706',
+  '#f97316',
+  '#ea580c',
+  '#fb923c',
+  '#f59e0b',
+  '#10b981',
+  '#38bdf8',
+  '#e4e4e7',
   '#ffffff',
 ];
 
@@ -168,7 +168,7 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
       const g = parseInt(hex.substring(2, 4), 16);
       const b = parseInt(hex.substring(4, 6), 16);
       const yiq = (r * 299 + g * 587 + b * 114) / 1000;
-      return yiq >= 150 ? '#040812' : '#ffffff';
+      return yiq >= 128 ? '#09090b' : '#ffffff';
     }
     return '#ffffff';
   };
@@ -271,14 +271,14 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-blue-500/15">
+      <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
         <div>
-          <h2 className="font-heading text-lg font-bold text-slate-100">Manage Posts</h2>
-          <p className="text-xs text-slate-400 font-mono">Total {blogs.length} posts</p>
+          <h2 className="font-heading text-lg sm:text-xl font-extrabold text-white">Manage Posts</h2>
+          <p className="text-xs sm:text-sm font-semibold text-zinc-200 font-mono">Total {blogs.length} posts</p>
         </div>
         <button
           onClick={openCreateModal}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors cursor-pointer shadow-sm shadow-blue-950/50 whitespace-nowrap"
+          className="flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-orange-500 hover:bg-orange-400 text-zinc-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-sm shadow-black/50 whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           <span>New Post</span>
@@ -287,9 +287,9 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
 
       {/* Post Items List */}
       {blogs.length === 0 ? (
-        <div className="glass-card rounded-2xl p-10 text-center space-y-2 border border-blue-500/15">
-          <p className="text-sm text-slate-200 font-semibold">No posts found</p>
-          <p className="text-xs text-slate-400">
+        <div className="glass-card rounded-2xl p-10 text-center space-y-2 border border-zinc-800">
+          <p className="text-base text-white font-bold">No posts found</p>
+          <p className="text-xs sm:text-sm font-medium text-zinc-200">
             Click "New Post" above to create and publish your first post on {BRAND.name}.
           </p>
         </div>
@@ -302,10 +302,10 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
             return (
               <div
                 key={blog.id}
-                className="glass-card rounded-xl p-3.5 flex items-center justify-between gap-3 border border-blue-500/15"
+                className="glass-card rounded-xl p-3.5 flex items-center justify-between gap-3 border border-zinc-800"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-16 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-[#060d1c] border border-blue-500/20">
+                  <div className="w-16 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-[#09090b] border border-zinc-700">
                     {blog.images && blog.images[0] ? (
                       <img
                         src={blog.images[0]}
@@ -314,24 +314,24 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[10px] text-slate-500">
+                      <div className="w-full h-full flex items-center justify-center text-xs font-semibold text-zinc-300">
                         No img
                       </div>
                     )}
                   </div>
 
                   <div className="min-w-0">
-                    <h3 className="text-xs sm:text-sm font-semibold text-slate-100 truncate">
+                    <h3 className="text-sm sm:text-base font-bold text-white truncate">
                       {blog.title}
                     </h3>
-                    <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400 mt-0.5 flex-wrap">
+                    <div className="flex items-center gap-2 text-xs font-semibold font-mono text-zinc-200 mt-0.5 flex-wrap">
                       <span>{new Date(blog.createdAt).toLocaleDateString()}</span>
                       <span>·</span>
                       <span>{blog.images?.length || 0} img</span>
                       {postLinksCount > 0 && (
                         <>
                           <span>·</span>
-                          <span className="text-sky-400">
+                          <span className="text-orange-400 font-bold">
                             {postLinksCount} {postLinksCount === 1 ? 'link' : 'links'}
                           </span>
                         </>
@@ -339,7 +339,7 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
                       {reviewsCount > 0 && (
                         <>
                           <span>·</span>
-                          <span className="text-amber-400 font-medium">
+                          <span className="text-amber-300 font-bold">
                             {reviewsCount} {reviewsCount === 1 ? 'review' : 'reviews'}
                           </span>
                         </>
@@ -348,20 +348,20 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1 flex-shrink-0">
+                <div className="flex items-center gap-1.5 flex-shrink-0">
                   <button
                     onClick={() => openEditModal(blog)}
-                    className="p-2 rounded-lg glass-button text-slate-300 hover:text-white cursor-pointer"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg glass-button text-zinc-100 hover:text-white cursor-pointer"
                     title="Edit Post"
                   >
-                    <Edit3 className="w-3.5 h-3.5" />
+                    <Edit3 className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => setDeleteTargetId(blog.id)}
-                    className="p-2 rounded-lg glass-button text-rose-400 hover:text-rose-200 cursor-pointer"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg glass-button text-rose-400 hover:text-rose-200 cursor-pointer"
                     title="Delete Post"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -372,30 +372,30 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
 
       {/* Add / Edit Modal Drawer */}
       {isCreating && (
-        <div className="fixed inset-0 z-50 bg-[#020612]/85 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="glass-panel rounded-2xl w-full max-w-2xl p-4 sm:p-6 border border-blue-500/25 bg-[#0a1326] max-h-[92dvh] overflow-y-auto space-y-4 my-3 sm:my-auto shadow-2xl">
-            <div className="flex items-center justify-between pb-2.5 border-b border-blue-500/15">
-              <h3 className="font-heading text-sm font-bold text-slate-100">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="glass-panel rounded-2xl w-full max-w-2xl p-4 sm:p-6 border border-zinc-700 bg-[#111114] max-h-[92dvh] overflow-y-auto space-y-4 my-3 sm:my-auto shadow-2xl">
+            <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+              <h3 className="font-heading text-base sm:text-lg font-extrabold text-white">
                 {editingBlog ? 'Edit Post' : 'Create New Post'}
               </h3>
               <button
                 onClick={resetForm}
-                className="p-2 rounded-lg text-slate-400 hover:text-white cursor-pointer"
+                className="p-2 rounded-lg text-zinc-300 hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {errorMsg && (
-              <div className="p-3 rounded-lg bg-rose-950/50 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-lg bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs sm:text-sm font-semibold flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 flex-shrink-0" />
                 <span>{errorMsg}</span>
               </div>
             )}
 
             {/* STEP 1: Post Title */}
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-200">
+            <div className="space-y-1.5">
+              <label className="text-xs sm:text-sm font-bold text-zinc-100">
                 1. Post Title (Prominent & Bold) *
               </label>
               <input
@@ -403,13 +403,13 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Enter post title..."
-                className="w-full glass-input rounded-lg px-3 py-2.5 text-base sm:text-xs text-slate-100 placeholder-slate-500"
+                className="w-full glass-input rounded-lg px-3.5 py-2.5 text-base sm:text-sm font-medium text-white placeholder-zinc-400"
               />
             </div>
 
             {/* STEP 2: Category / Topic */}
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-200">
+            <div className="space-y-1.5">
+              <label className="text-xs sm:text-sm font-bold text-zinc-100">
                 2. Category / Topic (Optional)
               </label>
               <input
@@ -417,17 +417,17 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 placeholder="e.g. Updates, Releases, Showcase, Gaming"
-                className="w-full glass-input rounded-lg px-3 py-2.5 text-base sm:text-xs text-slate-100 placeholder-slate-500"
+                className="w-full glass-input rounded-lg px-3.5 py-2.5 text-base sm:text-sm font-medium text-white placeholder-zinc-400"
               />
             </div>
 
             {/* STEP 3: Post Description / Content */}
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <label className="text-xs font-semibold text-slate-200">
+                <label className="text-xs sm:text-sm font-bold text-zinc-100">
                   3. Post Content / Description *
                 </label>
-                <span className="text-[10px] text-slate-400 shrink-0">
+                <span className="text-xs font-medium text-zinc-300 shrink-0">
                   Multi-line & sequences supported
                 </span>
               </div>
@@ -436,15 +436,15 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
                 onChange={(e) => setDescription(e.target.value)}
                 rows={6}
                 placeholder="Write your post content... Double newlines create paragraphs. Single newlines preserve line-by-line steps."
-                className="w-full glass-input rounded-lg px-3 py-2.5 text-base sm:text-xs text-slate-100 placeholder-slate-500 leading-relaxed font-normal"
+                className="w-full glass-input rounded-lg px-3.5 py-2.5 text-base sm:text-sm font-medium text-white placeholder-zinc-400 leading-relaxed"
               />
             </div>
 
             {/* STEP 4: Upload Images */}
-            <div className="space-y-2 pt-2 border-t border-blue-500/15">
-              <label className="text-xs font-semibold text-slate-200 flex items-center justify-between">
+            <div className="space-y-2 pt-2 border-t border-zinc-800">
+              <label className="text-xs sm:text-sm font-bold text-zinc-100 flex items-center justify-between">
                 <span>4. Upload Images (1st is 16:9 thumbnail) *</span>
-                <span className="text-[11px] font-mono text-sky-400">{images.length} selected</span>
+                <span className="text-xs font-bold font-mono text-orange-400">{images.length} selected</span>
               </label>
 
               <input
@@ -458,20 +458,20 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
 
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="border border-dashed border-blue-500/30 hover:border-sky-400/70 rounded-xl p-4 text-center cursor-pointer bg-[#060d1c]/70 transition-colors flex flex-col items-center justify-center gap-1.5"
+                className="border border-dashed border-zinc-600 hover:border-orange-500 rounded-xl p-4 text-center cursor-pointer bg-[#09090b]/70 transition-colors flex flex-col items-center justify-center gap-1.5"
               >
                 {isUploading ? (
-                  <div className="flex items-center gap-2 text-xs text-sky-300">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-orange-300">
                     <Loader2 className="w-4 h-4 animate-spin" />
                     <span>Optimizing image...</span>
                   </div>
                 ) : (
                   <>
-                    <ImageIcon className="w-5 h-5 text-sky-400" />
-                    <span className="text-xs font-medium text-slate-200">
+                    <ImageIcon className="w-5 h-5 text-orange-400" />
+                    <span className="text-xs sm:text-sm font-bold text-white">
                       Select images from device storage
                     </span>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-xs font-medium text-zinc-300">
                       PNG, JPG, WEBP (At least one image required)
                     </span>
                   </>
@@ -483,18 +483,18 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
                   {images.map((img, idx) => (
                     <div
                       key={idx}
-                      className="relative aspect-video rounded-lg overflow-hidden border border-blue-500/20 group bg-black"
+                      className="relative aspect-video rounded-lg overflow-hidden border border-zinc-700 group bg-black"
                     >
                       <img src={img} alt={`Uploaded ${idx}`} className="w-full h-full object-cover" />
                       <button
                         type="button"
                         onClick={() => removeImage(idx)}
-                        className="absolute top-1 right-1 p-1 rounded bg-black/80 text-white hover:bg-rose-600 transition-colors cursor-pointer"
+                        className="absolute top-1 right-1 p-1 rounded bg-black/85 text-white hover:bg-rose-600 transition-colors cursor-pointer"
                         title="Remove image"
                       >
-                        <X className="w-3 h-3" />
+                        <X className="w-3.5 h-3.5" />
                       </button>
-                      <span className="absolute bottom-1 left-1 text-[9px] px-1.5 rounded bg-black/75 text-sky-200 font-mono">
+                      <span className="absolute bottom-1 left-1 text-[11px] font-bold px-1.5 rounded bg-black/85 text-orange-300 font-mono">
                         {idx === 0 ? 'Thumb' : `#${idx + 1}`}
                       </span>
                     </div>
@@ -504,20 +504,20 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
             </div>
 
             {/* STEP 5: Multiple Action Links */}
-            <div className="pt-2 border-t border-blue-500/15 space-y-3">
-              <div className="flex items-center justify-between">
+            <div className="pt-2 border-t border-zinc-800 space-y-3">
+              <div className="flex items-center justify-between gap-2">
                 <div>
-                  <label className="text-xs font-semibold text-slate-200 block">
+                  <label className="text-xs sm:text-sm font-bold text-zinc-100 block">
                     5. Action Links (Multiple links supported)
                   </label>
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-xs font-medium text-zinc-300">
                     Add custom buttons linking to external URLs or resources.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={addLink}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg glass-button text-xs text-sky-300 hover:text-white cursor-pointer whitespace-nowrap"
+                  className="flex items-center gap-1 px-3 py-2 min-h-[38px] rounded-lg glass-button text-xs font-bold text-orange-400 hover:text-white cursor-pointer whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Link</span>
@@ -525,8 +525,8 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
               </div>
 
               {links.length === 0 ? (
-                <div className="p-3 rounded-lg border border-dashed border-blue-500/20 text-center">
-                  <span className="text-[11px] text-slate-400">
+                <div className="p-3 rounded-lg border border-dashed border-zinc-700 text-center">
+                  <span className="text-xs font-medium text-zinc-200">
                     No action links added. Click "+ Add Link" to attach buttons to this post.
                   </span>
                 </div>
@@ -535,47 +535,47 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
                   {links.map((link, idx) => (
                     <div
                       key={link.id || idx}
-                      className="glass-panel rounded-xl p-3.5 space-y-2.5 border border-blue-500/20 bg-[#060d1c]/70 relative"
+                      className="glass-panel rounded-xl p-3.5 space-y-2.5 border border-zinc-700 bg-[#09090b]/85 relative"
                     >
-                      <div className="flex items-center justify-between pb-1 border-b border-blue-500/15">
-                        <span className="text-[11px] font-semibold text-slate-200 flex items-center gap-1.5">
-                          <LinkIcon className="w-3 h-3 text-sky-400" />
+                      <div className="flex items-center justify-between pb-1.5 border-b border-zinc-800">
+                        <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                          <LinkIcon className="w-3.5 h-3.5 text-orange-400" />
                           <span>Link #{idx + 1}</span>
                         </span>
                         <button
                           type="button"
                           onClick={() => removeLink(idx)}
-                          className="p-1 rounded text-slate-400 hover:text-rose-400 transition-colors cursor-pointer"
+                          className="p-1.5 rounded text-zinc-300 hover:text-rose-400 transition-colors cursor-pointer"
                           title="Remove this link"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
 
                       <div className="space-y-1">
-                        <label className="text-[11px] text-slate-300">Target Web URL *</label>
+                        <label className="text-xs font-bold text-zinc-100">Target Web URL *</label>
                         <input
                           type="url"
                           value={link.url}
                           onChange={(e) => updateLink(idx, { url: e.target.value })}
                           placeholder="https://example.com"
-                          className="w-full glass-input rounded-md px-2.5 py-1.5 text-xs text-slate-100"
+                          className="w-full glass-input rounded-md px-3 py-2 text-base sm:text-sm font-medium text-white placeholder-zinc-400"
                         />
                       </div>
 
                       <div className="space-y-1">
-                        <label className="text-[11px] text-slate-300">Button Label Text *</label>
+                        <label className="text-xs font-bold text-zinc-100">Button Label Text *</label>
                         <input
                           type="text"
                           value={link.text}
                           onChange={(e) => updateLink(idx, { text: e.target.value })}
                           placeholder="e.g. Visit Website, Download, Learn More"
-                          className="w-full glass-input rounded-md px-2.5 py-1.5 text-xs text-slate-100"
+                          className="w-full glass-input rounded-md px-3 py-2 text-base sm:text-sm font-medium text-white placeholder-zinc-400"
                         />
                       </div>
 
                       <div className="space-y-1">
-                        <label className="text-[11px] text-slate-300">Button Color</label>
+                        <label className="text-xs font-bold text-zinc-100">Button Color</label>
                         <div className="flex items-center gap-2">
                           <input
                             type="color"
@@ -590,7 +590,7 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
                                 type="button"
                                 onClick={() => updateLink(idx, { color: c })}
                                 style={{ backgroundColor: c }}
-                                className={`w-5 h-5 rounded-md border transition-transform cursor-pointer ${
+                                className={`w-6 h-6 rounded-md border transition-transform cursor-pointer ${
                                   (link.color || BRAND.primaryAccent).toLowerCase() === c.toLowerCase()
                                     ? 'scale-110 border-white'
                                     : 'border-black/50'
@@ -602,13 +602,13 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
                       </div>
 
                       <div className="pt-1">
-                        <span className="text-[10px] text-slate-400 block mb-1">Button Preview:</span>
+                        <span className="text-xs font-semibold text-zinc-300 block mb-1">Button Preview:</span>
                         <div
                           style={{
                             backgroundColor: link.color || BRAND.primaryAccent,
                             color: getContrastTextColor(link.color || BRAND.primaryAccent),
                           }}
-                          className="py-2.5 px-3 rounded-lg text-center text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm"
+                          className="py-2.5 px-3 rounded-lg text-center text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm"
                         >
                           <span>{link.text || `Link #${idx + 1} Label`}</span>
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -621,20 +621,20 @@ export const BlogManager: React.FC<BlogManagerProps> = ({ blogs, onSaveBlogs }) 
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-blue-500/15">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800">
               <button
                 type="button"
                 onClick={resetForm}
-                className="px-3.5 py-2 rounded-lg glass-button text-xs font-medium text-slate-300 hover:text-white cursor-pointer"
+                className="px-4 py-2.5 min-h-[42px] rounded-lg glass-button text-xs sm:text-sm font-bold text-zinc-100 hover:text-white cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleSave}
-                className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm"
+                className="px-4 py-2.5 min-h-[42px] rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm"
               >
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-4 h-4" />
                 <span>{editingBlog ? 'Save Changes' : 'Publish Post'}</span>
               </button>
             </div>

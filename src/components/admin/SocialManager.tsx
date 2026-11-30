@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Plus, Trash2, Edit3, X, Check, AlertCircle, Globe, Upload } from 'lucide-react';
+import { Plus, Trash2, Edit3, X, Check, AlertCircle, Globe, Upload, ExternalLink } from 'lucide-react';
 import { SocialAccount } from '../../types';
 import { BRAND } from '../../constants/brand';
 import { ConfirmModal } from '../ConfirmModal';
@@ -8,6 +8,15 @@ interface SocialManagerProps {
   socials: SocialAccount[];
   onSaveSocials: (socials: SocialAccount[]) => Promise<void> | void;
 }
+
+const QUICK_PLATFORMS: { name: string; color: string; placeholder: string }[] = [
+  { name: 'YouTube', color: '#ef4444', placeholder: 'https://youtube.com/@yourhandle' },
+  { name: 'Instagram', color: '#ec4899', placeholder: 'https://instagram.com/yourhandle' },
+  { name: 'X', color: '#e4e4e7', placeholder: 'https://x.com/yourhandle' },
+  { name: 'Discord', color: '#f97316', placeholder: 'https://discord.gg/yourinvite' },
+  { name: 'Telegram', color: '#38bdf8', placeholder: 'https://t.me/yourchannel' },
+  { name: 'TikTok', color: '#fb923c', placeholder: 'https://tiktok.com/@yourhandle' },
+];
 
 const normalizeHexColor = (value: string): string => {
   const trimmed = (value || '').trim();
@@ -221,27 +230,27 @@ export const SocialManager: React.FC<SocialManagerProps> = ({ socials, onSaveSoc
   };
 
   const presetColors = [
-    '#2563eb', // Cobalt Blue
-    '#38bdf8', // Sky Azure
-    '#0ea5e9', // Telegram Blue
-    '#1d4ed8', // Royal Blue
-    '#6366f1', // Indigo/Discord
+    '#f97316', // Signal Orange
+    '#fb923c', // Soft Amber Orange
+    '#ea580c', // Deep Burnt Orange
+    '#f59e0b', // Warm Gold
+    '#e4e4e7', // Crisp Zinc
     '#ef4444', // Red/YouTube
     '#ec4899', // Pink/Instagram
-    '#94a3b8', // Slate/GitHub
+    '#38bdf8', // Sky/Telegram
   ];
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between gap-3 pb-3 border-b border-blue-500/15">
+      <div className="flex items-center justify-between gap-3 pb-3 border-b border-zinc-800">
         <div>
-          <h2 className="font-heading text-lg font-bold text-slate-100">Manage Socials</h2>
-          <p className="text-xs text-slate-400 font-mono">Total {socials.length} links</p>
+          <h2 className="font-heading text-lg sm:text-xl font-extrabold text-white">Manage Socials</h2>
+          <p className="text-xs sm:text-sm font-semibold text-zinc-200 font-mono">Total {socials.length} links</p>
         </div>
         <button
           onClick={openCreateModal}
           disabled={isSaving}
-          className="flex items-center gap-1.5 px-3.5 py-2.5 min-h-[40px] rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white text-xs font-semibold transition-colors cursor-pointer shadow-sm shadow-blue-950/50 whitespace-nowrap"
+          className="flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-orange-500 hover:bg-orange-400 disabled:opacity-60 text-zinc-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-sm shadow-black/50 whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           <span>Add Social</span>
@@ -249,7 +258,7 @@ export const SocialManager: React.FC<SocialManagerProps> = ({ socials, onSaveSoc
       </div>
 
       {actionError && (
-        <div className="p-3 rounded-xl bg-rose-950/50 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-between gap-2">
+        <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs sm:text-sm font-semibold flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
             <span>{actionError}</span>
@@ -257,55 +266,70 @@ export const SocialManager: React.FC<SocialManagerProps> = ({ socials, onSaveSoc
           <button
             type="button"
             onClick={() => setActionError('')}
-            className="p-1 text-rose-300 hover:text-white cursor-pointer"
+            className="p-1 text-rose-200 hover:text-white cursor-pointer"
             aria-label="Dismiss error"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
       {socials.length === 0 ? (
-        <div className="glass-card rounded-2xl p-10 text-center space-y-2 border border-blue-500/15">
-          <p className="text-sm text-slate-200 font-semibold">No social media profiles added</p>
-          <p className="text-xs text-slate-400">Connect your channels to display on the public page.</p>
+        <div className="glass-card rounded-2xl p-10 text-center space-y-2 border border-zinc-800">
+          <p className="text-base text-white font-bold">No social media profiles added</p>
+          <p className="text-xs sm:text-sm font-medium text-zinc-200">Connect your channels to display on the public page.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {socials.map((item) => (
+          {socials.map((item, idx) => (
             <div
               key={item.id}
-              className="glass-card rounded-xl p-3.5 flex items-center justify-between gap-3 border border-blue-500/15 min-w-0"
+              className="glass-card rounded-xl p-3.5 flex items-center justify-between gap-3 border border-zinc-800 min-w-0"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
                 <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center overflow-hidden flex-shrink-0 bg-[#060d1c] border border-blue-500/20"
+                  className="w-11 h-11 rounded-lg flex items-center justify-center overflow-hidden flex-shrink-0 bg-[#09090b] border border-zinc-700"
                   style={{
-                    color: item.color || '#94a3b8',
+                    color: item.color || '#f97316',
                   }}
                 >
                   {item.logoUrl ? (
                     <img src={item.logoUrl} alt={item.platform} className="w-full h-full object-cover" />
                   ) : (
-                    <Globe className="w-4 h-4" />
+                    <Globe className="w-5 h-5" />
                   )}
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-xs sm:text-sm font-semibold text-slate-100 truncate">{item.platform}</h3>
-                  <p className="text-[11px] text-slate-400 truncate">{item.url}</p>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <h3 className="text-sm sm:text-base font-bold text-white truncate">{item.platform}</h3>
+                    {idx === 0 && (
+                      <span className="text-[11px] font-bold text-orange-400 shrink-0">Primary</span>
+                    )}
+                  </div>
+                  <p className="text-xs font-medium text-zinc-200 truncate">{item.url}</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 flex-shrink-0">
+              <div className="flex items-center gap-1.5 flex-shrink-0">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg glass-button text-orange-400 hover:text-white cursor-pointer"
+                  title={`Open ${item.platform}`}
+                  aria-label={`Open ${item.platform}`}
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </a>
                 <button
                   onClick={() => openEditModal(item)}
                   disabled={isSaving}
-                  className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg glass-button text-slate-300 hover:text-white disabled:opacity-50 cursor-pointer"
+                  className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg glass-button text-zinc-100 hover:text-white disabled:opacity-50 cursor-pointer"
                   title="Edit Social"
                   aria-label={`Edit ${item.platform}`}
                 >
-                  <Edit3 className="w-3.5 h-3.5" />
+                  <Edit3 className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setDeleteTargetId(item.id)}
@@ -314,7 +338,7 @@ export const SocialManager: React.FC<SocialManagerProps> = ({ socials, onSaveSoc
                   title="Delete Social"
                   aria-label={`Delete ${item.platform}`}
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -323,46 +347,65 @@ export const SocialManager: React.FC<SocialManagerProps> = ({ socials, onSaveSoc
       )}
 
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#020612]/85 backdrop-blur-sm flex items-start sm:items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
-          <div className="glass-panel rounded-2xl w-full max-w-md p-4 sm:p-5 border border-blue-500/25 bg-[#0a1326] space-y-4 my-4 sm:my-auto max-h-[92dvh] overflow-y-auto shadow-2xl">
-            <div className="flex items-center justify-between pb-2.5 border-b border-blue-500/15">
-              <h3 className="font-heading text-sm font-bold text-slate-100 flex items-center gap-2">
-                <Globe className="w-4 h-4 text-sky-400" />
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start sm:items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
+          <div className="glass-panel rounded-2xl w-full max-w-md p-4 sm:p-5 border border-zinc-700 bg-[#111114] space-y-4 my-4 sm:my-auto max-h-[92dvh] overflow-y-auto shadow-2xl">
+            <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+              <h3 className="font-heading text-base font-extrabold text-white flex items-center gap-2">
+                <Globe className="w-4 h-4 text-orange-400" />
                 <span>{editingItem ? 'Edit Social Profile' : 'Add Social Profile'}</span>
               </h3>
               <button
                 onClick={resetForm}
-                className="p-2 rounded-lg text-slate-400 hover:text-white cursor-pointer"
+                className="p-2 rounded-lg text-zinc-300 hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {errorMsg && (
-              <div className="p-3 rounded-lg bg-rose-950/50 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-lg bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs sm:text-sm font-semibold flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 flex-shrink-0" />
                 <span>{errorMsg}</span>
               </div>
             )}
 
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-200">
+            <div className="space-y-2">
+              <label className="text-xs sm:text-sm font-bold text-zinc-100 block">
                 1. Platform Name *
               </label>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {QUICK_PLATFORMS.map((preset) => (
+                  <button
+                    key={preset.name}
+                    type="button"
+                    onClick={() => {
+                      setPlatform(preset.name);
+                      setColor(preset.color);
+                    }}
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                      platform.trim().toLowerCase() === preset.name.toLowerCase()
+                        ? 'bg-orange-500 text-zinc-950'
+                        : 'glass-button text-zinc-200 hover:text-white'
+                    }`}
+                  >
+                    {preset.name}
+                  </button>
+                ))}
+              </div>
               <input
                 type="text"
                 maxLength={100}
                 value={platform}
                 onChange={(e) => setPlatform(e.target.value)}
                 placeholder="e.g. X, Instagram, Telegram, YouTube"
-                className="w-full glass-input rounded-lg px-3 py-2.5 text-base sm:text-xs text-slate-100 placeholder-slate-500"
+                className="w-full glass-input rounded-lg px-3.5 py-2.5 text-base sm:text-sm font-medium text-white placeholder-zinc-400"
               />
             </div>
 
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-200 flex items-center justify-between">
+            <div className="space-y-1.5">
+              <label className="text-xs sm:text-sm font-bold text-zinc-100 flex items-center justify-between">
                 <span>2. Upload App Logo</span>
-                {logoUrl && <span className="text-[10px] text-emerald-400">Logo loaded</span>}
+                {logoUrl && <span className="text-xs font-bold text-emerald-300">Logo loaded</span>}
               </label>
 
               <input
@@ -375,7 +418,7 @@ export const SocialManager: React.FC<SocialManagerProps> = ({ socials, onSaveSoc
 
               <div className="flex items-center gap-3">
                 <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center overflow-hidden border border-blue-500/20 bg-[#060d1c] flex-shrink-0"
+                  className="w-11 h-11 rounded-lg flex items-center justify-center overflow-hidden border border-zinc-700 bg-[#09090b] flex-shrink-0"
                   style={{ color }}
                 >
                   {logoUrl ? (
@@ -389,27 +432,27 @@ export const SocialManager: React.FC<SocialManagerProps> = ({ socials, onSaveSoc
                   <button
                     type="button"
                     onClick={() => logoInputRef.current?.click()}
-                    className="flex-1 py-2 px-3 min-h-[40px] rounded-lg glass-button text-xs font-medium text-slate-200 hover:text-white flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 py-2 px-3 min-h-[42px] rounded-lg glass-button text-xs sm:text-sm font-bold text-white hover:text-orange-300 flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Upload className="w-3.5 h-3.5 text-sky-400" />
+                    <Upload className="w-4 h-4 text-orange-400" />
                     <span>Choose File</span>
                   </button>
                   {logoUrl && (
                     <button
                       type="button"
                       onClick={() => setLogoUrl('')}
-                      className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg glass-button text-slate-400 hover:text-rose-300 cursor-pointer"
+                      className="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-lg glass-button text-zinc-200 hover:text-rose-300 cursor-pointer"
                       title="Clear logo"
                     >
-                      <X className="w-3.5 h-3.5" />
+                      <X className="w-4 h-4" />
                     </button>
                   )}
                 </div>
               </div>
             </div>
 
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-200">
+            <div className="space-y-1.5">
+              <label className="text-xs sm:text-sm font-bold text-zinc-100">
                 3. Choose Color
               </label>
               <div className="flex items-center gap-2">
@@ -435,8 +478,8 @@ export const SocialManager: React.FC<SocialManagerProps> = ({ socials, onSaveSoc
               </div>
             </div>
 
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-200">
+            <div className="space-y-1.5">
+              <label className="text-xs sm:text-sm font-bold text-zinc-100">
                 4. Profile / Channel URL *
               </label>
               <input
@@ -444,17 +487,21 @@ export const SocialManager: React.FC<SocialManagerProps> = ({ socials, onSaveSoc
                 maxLength={1000}
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                placeholder="https://x.com/yourhandle"
-                className="w-full glass-input rounded-lg px-3 py-2.5 text-base sm:text-xs text-slate-100 placeholder-slate-500"
+                placeholder={
+                  QUICK_PLATFORMS.find(
+                    (p) => p.name.toLowerCase() === platform.trim().toLowerCase()
+                  )?.placeholder || 'https://x.com/yourhandle'
+                }
+                className="w-full glass-input rounded-lg px-3.5 py-2.5 text-base sm:text-sm font-medium text-white placeholder-zinc-400"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-blue-500/15">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800">
               <button
                 type="button"
                 onClick={resetForm}
                 disabled={isSaving}
-                className="px-4 py-2.5 min-h-[40px] rounded-lg glass-button text-xs font-medium text-slate-300 hover:text-white cursor-pointer"
+                className="px-4 py-2.5 min-h-[42px] rounded-lg glass-button text-xs sm:text-sm font-bold text-zinc-100 hover:text-white cursor-pointer"
               >
                 Cancel
               </button>
@@ -462,9 +509,9 @@ export const SocialManager: React.FC<SocialManagerProps> = ({ socials, onSaveSoc
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving}
-                className="px-4 py-2.5 min-h-[40px] rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2.5 min-h-[42px] rounded-lg bg-orange-500 hover:bg-orange-400 disabled:opacity-60 text-zinc-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center gap-1.5"
               >
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-4 h-4" />
                 <span>{isSaving ? 'Saving...' : editingItem ? 'Save Changes' : 'Add Profile'}</span>
               </button>
             </div>

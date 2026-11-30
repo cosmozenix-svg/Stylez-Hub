@@ -24,7 +24,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabChange }) 
   return (
     <nav
       aria-label="Mobile Navigation"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-slate-800/90 bg-[#030712]/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-zinc-800/90 bg-[#09090b]/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
     >
       <div className="max-w-md mx-auto grid grid-cols-4 h-16 px-2">
         {tabs.map((tab) => {
@@ -38,21 +38,21 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabChange }) 
               onClick={(e) => handleLinkClick(e, tab.id)}
               aria-current={isActive ? 'page' : undefined}
               className={`relative flex flex-col items-center justify-center min-h-[48px] py-1 transition-colors select-none group cursor-pointer ${
-                isActive ? 'text-sky-400' : 'text-slate-400 hover:text-slate-200'
+                isActive ? 'text-orange-400' : 'text-zinc-300 hover:text-white'
               }`}
             >
               {isActive && (
-                <span className="absolute top-0 left-4 right-4 h-[2px] bg-sky-400 rounded-b-full" />
+                <span className="absolute top-0 left-4 right-4 h-[2.5px] bg-orange-500 rounded-b-full" />
               )}
 
               <Icon
                 className={`w-5 h-5 transition-transform duration-150 ${
-                  isActive ? 'scale-105 text-sky-400' : 'group-hover:scale-105'
+                  isActive ? 'scale-105 text-orange-400' : 'group-hover:scale-105'
                 }`}
               />
               <span
-                className={`text-[11px] tracking-tight mt-1 transition-colors whitespace-nowrap ${
-                  isActive ? 'text-slate-100 font-semibold' : 'text-slate-400 font-normal'
+                className={`text-xs tracking-tight mt-1 transition-colors whitespace-nowrap ${
+                  isActive ? 'text-white font-bold' : 'text-zinc-300 font-semibold'
                 }`}
               >
                 {tab.label}

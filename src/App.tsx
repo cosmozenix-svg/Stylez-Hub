@@ -384,7 +384,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen stylez-backdrop text-slate-100 flex flex-col relative overflow-x-hidden selection:bg-blue-600/40 selection:text-sky-100">
+    <div className="min-h-screen stylez-backdrop text-white flex flex-col relative overflow-x-hidden selection:bg-orange-500/35 selection:text-orange-100">
       <Header
         activeTab={activeTab}
         onTabChange={handleTabChange}
@@ -402,19 +402,19 @@ export default function App() {
             />
           ) : !postsSynced ? (
             <div className="max-w-3xl mx-auto px-4 sm:px-6 py-24 text-center space-y-3">
-              <div className="w-8 h-8 rounded-full border-2 border-sky-400 border-t-transparent animate-spin mx-auto" />
-              <p className="text-xs text-slate-400">Loading post...</p>
+              <div className="w-8 h-8 rounded-full border-2 border-orange-500 border-t-transparent animate-spin mx-auto" />
+              <p className="text-sm font-semibold text-zinc-200">Loading post...</p>
             </div>
           ) : (
             <div className="max-w-xl mx-auto px-4 sm:px-6 py-20 text-center space-y-4">
-              <h1 className="font-heading text-2xl font-bold text-white">Post not found</h1>
-              <p className="text-sm text-slate-400">
+              <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">Post not found</h1>
+              <p className="text-sm sm:text-base font-medium text-zinc-200">
                 This post may have been removed or the link is no longer active.
               </p>
               <button
                 type="button"
                 onClick={() => handleTabChange('home')}
-                className="px-5 py-2.5 min-h-[42px] rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="px-5 py-3 min-h-[44px] rounded-xl bg-orange-500 hover:bg-orange-400 text-zinc-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
               >
                 Return to Feed
               </button>
@@ -452,45 +452,45 @@ export default function App() {
       </main>
 
       {/* Quiet Editorial Footer */}
-      <footer className="hidden md:block border-t border-slate-800/80 bg-[#030712]/90">
-        <div className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between text-xs text-slate-400">
+      <footer className="hidden md:block border-t border-zinc-800/80 bg-[#09090b]/95">
+        <div className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between text-xs sm:text-sm text-zinc-300 font-medium">
           <div className="flex items-center gap-2.5">
             <img
               src={BRAND.iconUrl}
               alt={BRAND.name}
               referrerPolicy="no-referrer"
-              className="w-5 h-5 rounded-md object-cover border border-slate-700"
+              className="w-5 h-5 rounded-md object-cover border border-zinc-700"
             />
-            <span className="font-heading font-semibold text-slate-200">{BRAND.name}</span>
-            <span aria-hidden="true" className="text-slate-600">·</span>
-            <span>{BRAND.description}</span>
+            <span className="font-heading font-bold text-white">{BRAND.name}</span>
+            <span aria-hidden="true" className="text-zinc-500">·</span>
+            <span className="text-zinc-200">{BRAND.description}</span>
           </div>
-          <nav aria-label="Footer Navigation" className="flex items-center gap-6">
+          <nav aria-label="Footer Navigation" className="flex items-center gap-6 font-semibold">
             <a
               href="/"
               onClick={(e) => handleFooterLinkClick(e, 'home')}
-              className={`hover:text-sky-400 transition-colors ${activeTab === 'home' && !selectedPostId ? 'text-slate-100 font-medium' : ''}`}
+              className={`hover:text-orange-400 transition-colors ${activeTab === 'home' && !selectedPostId ? 'text-orange-400 font-bold' : 'text-zinc-200'}`}
             >
               Feed
             </a>
             <a
               href="/search"
               onClick={(e) => handleFooterLinkClick(e, 'search')}
-              className={`hover:text-sky-400 transition-colors ${activeTab === 'search' && !selectedPostId ? 'text-slate-100 font-medium' : ''}`}
+              className={`hover:text-orange-400 transition-colors ${activeTab === 'search' && !selectedPostId ? 'text-orange-400 font-bold' : 'text-zinc-200'}`}
             >
               Search
             </a>
             <a
               href="/news"
               onClick={(e) => handleFooterLinkClick(e, 'news')}
-              className={`hover:text-sky-400 transition-colors ${activeTab === 'news' && !selectedPostId ? 'text-slate-100 font-medium' : ''}`}
+              className={`hover:text-orange-400 transition-colors ${activeTab === 'news' && !selectedPostId ? 'text-orange-400 font-bold' : 'text-zinc-200'}`}
             >
               News
             </a>
             <a
               href="/socials"
               onClick={(e) => handleFooterLinkClick(e, 'social')}
-              className={`hover:text-sky-400 transition-colors ${activeTab === 'social' && !selectedPostId ? 'text-slate-100 font-medium' : ''}`}
+              className={`hover:text-orange-400 transition-colors ${activeTab === 'social' && !selectedPostId ? 'text-orange-400 font-bold' : 'text-zinc-200'}`}
             >
               Social
             </a>

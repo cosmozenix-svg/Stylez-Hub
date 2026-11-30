@@ -73,9 +73,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4 py-12 stylez-backdrop">
-        <div className="w-full max-w-sm glass-panel rounded-2xl p-6 border border-blue-500/20 bg-[#0a1326] shadow-2xl space-y-5 animate-in fade-in duration-150">
+        <div className="w-full max-w-sm glass-panel rounded-2xl p-6 border border-zinc-700 bg-[#111114] shadow-2xl space-y-5 animate-in fade-in duration-150">
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl overflow-hidden border border-sky-400/35 bg-[#060d1c] flex items-center justify-center mx-auto shadow-lg shadow-blue-950/60">
+            <div className="w-14 h-14 rounded-2xl overflow-hidden border border-orange-500/50 bg-[#09090b] flex items-center justify-center mx-auto shadow-lg shadow-black/70">
               <img
                 src={BRAND.iconUrl}
                 alt={BRAND.adminTitle}
@@ -83,51 +83,51 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 className="w-full h-full object-cover"
               />
             </div>
-            <h1 className="font-heading text-xl font-bold text-slate-100 tracking-tight">
+            <h1 className="font-heading text-xl sm:text-2xl font-extrabold text-white tracking-tight">
               {BRAND.adminTitle}
             </h1>
-            <p className="text-xs text-sky-300/80 font-medium">
+            <p className="text-xs sm:text-sm text-orange-400 font-semibold">
               {BRAND.description}
             </p>
           </div>
 
           {loginError && (
-            <div className="p-3 rounded-lg bg-rose-950/50 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-lg bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs sm:text-sm font-semibold flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{loginError}</span>
             </div>
           )}
 
           <form onSubmit={handleLogin} className="space-y-3.5">
-            <div className="space-y-1">
-              <label className="text-xs font-medium text-slate-300">Username</label>
+            <div className="space-y-1.5">
+              <label className="text-xs sm:text-sm font-bold text-zinc-100">Username</label>
               <input
                 type="text"
                 required
                 value={usernameInput}
                 onChange={(e) => setUsernameInput(e.target.value)}
                 placeholder="Enter username"
-                className="w-full glass-input rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-slate-100 placeholder-slate-500"
+                className="w-full glass-input rounded-lg px-3.5 py-2.5 text-base sm:text-sm font-medium text-white placeholder-zinc-400"
                 autoFocus
               />
             </div>
 
-            <div className="space-y-1">
-              <label className="text-xs font-medium text-slate-300">Password</label>
+            <div className="space-y-1.5">
+              <label className="text-xs sm:text-sm font-bold text-zinc-100">Password</label>
               <input
                 type="password"
                 required
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
                 placeholder="Enter password"
-                className="w-full glass-input rounded-lg px-3.5 py-2.5 text-base sm:text-xs text-slate-100 placeholder-slate-500"
+                className="w-full glass-input rounded-lg px-3.5 py-2.5 text-base sm:text-sm font-medium text-white placeholder-zinc-400"
               />
             </div>
 
             <div className="pt-1">
               <button
                 type="submit"
-                className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-sm shadow-blue-950/60"
+                className="w-full py-3 px-4 min-h-[44px] rounded-xl bg-orange-500 hover:bg-orange-400 text-zinc-950 text-sm font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-sm shadow-black/60"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>Enter {BRAND.adminTitle}</span>
@@ -135,15 +135,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             </div>
           </form>
 
-          <div className="pt-3 text-center border-t border-blue-500/15 space-y-2">
-            <p className="text-[11px] text-slate-400">
-              Default access: <span className="text-sky-300 font-mono">admin</span> / <span className="text-sky-300 font-mono">admin123</span>
+          <div className="pt-3 text-center border-t border-zinc-800 space-y-2.5">
+            <p className="text-xs font-semibold text-zinc-200">
+              Default access: <span className="text-orange-400 font-mono font-bold">admin</span> / <span className="text-orange-400 font-mono font-bold">admin123</span>
             </p>
             <button
               onClick={onExitAdmin}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-slate-400 hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-bold text-zinc-200 hover:text-white cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-4 h-4 text-orange-400" />
               <span>Return to {BRAND.name}</span>
             </button>
           </div>
@@ -161,12 +161,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   ];
 
   return (
-    <div className="min-h-screen stylez-backdrop pb-20 text-slate-100">
+    <div className="min-h-screen stylez-backdrop pb-20 text-white">
       {/* Admin Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-blue-500/15 bg-[#050a16]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl overflow-hidden border border-sky-400/35 bg-[#0b162c] flex-shrink-0">
+            <div className="w-9 h-9 rounded-xl overflow-hidden border border-orange-500/50 bg-[#111114] flex-shrink-0">
               <img
                 src={BRAND.iconUrl}
                 alt={BRAND.adminTitle}
@@ -175,10 +175,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               />
             </div>
             <div className="min-w-0">
-              <span className="font-heading text-sm sm:text-base font-bold text-slate-100 tracking-tight block truncate">
+              <span className="font-heading text-base sm:text-lg font-extrabold text-white tracking-tight block truncate">
                 {BRAND.adminTitle}
               </span>
-              <span className="block text-[11px] text-sky-400/80 -mt-0.5 truncate">
+              <span className="block text-xs font-semibold text-orange-400 -mt-0.5 truncate">
                 {BRAND.description}
               </span>
             </div>
@@ -187,16 +187,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={onExitAdmin}
-              className="px-3 py-2 min-h-[40px] rounded-xl glass-button text-xs font-semibold text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-3.5 py-2 min-h-[42px] rounded-xl glass-button text-xs sm:text-sm font-bold text-white hover:text-orange-300 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
               title="Return to Public Site"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-sky-400" />
-              <span className="hidden xs:inline sm:inline">Public Site</span>
+              <ArrowLeft className="w-4 h-4 text-orange-400" />
+              <span className="hidden sm:inline">Public Site</span>
               <span className="sm:hidden">Site</span>
             </button>
             <button
               onClick={handleLogout}
-              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl glass-button text-slate-400 hover:text-rose-300 cursor-pointer"
+              className="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl glass-button text-zinc-200 hover:text-rose-300 cursor-pointer"
               title="Sign Out"
               aria-label="Sign Out"
             >
@@ -208,7 +208,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
       {/* Admin Tabs */}
       <div className="max-w-6xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-5">
-        <div className="grid grid-cols-4 p-1.5 rounded-2xl glass-panel border border-blue-500/20 bg-[#081124] gap-1 sm:gap-1.5">
+        <div className="grid grid-cols-4 p-1.5 rounded-2xl glass-panel border border-zinc-800 bg-[#111114] gap-1 sm:gap-1.5">
           {navTabs.map((t) => {
             const Icon = t.icon;
             const isActive = activeTab === t.id;
@@ -216,10 +216,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <button
                 key={t.id}
                 onClick={() => setActiveTab(t.id)}
-                className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2 sm:py-2.5 px-1 sm:px-3 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2 sm:py-2.5 px-1 sm:px-3 min-h-[46px] rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-sm shadow-blue-950/60'
-                    : 'text-slate-400 hover:text-slate-100'
+                    ? 'bg-orange-500 text-zinc-950 shadow-sm shadow-black/50'
+                    : 'text-zinc-200 hover:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
